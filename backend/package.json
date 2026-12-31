@@ -5,13 +5,14 @@
   "directories": {
     "test": "tests"
   },
-  "scripts": {
-    "test": "tsx --test tests/request.test.ts",
-    "dev": "tsx watch src/server.ts",
-    "typecheck": "tsc --noEmit",
-    "generate": "prisma generate",
-    "migrate": "prisma migrate deploy"
-  },
+ "scripts": {
+  "test": "tsx --test tests/request.test.ts",
+  "dev": "tsx watch src/server.ts",
+  "start": "tsx src/server.ts",
+  "typecheck": "tsc --noEmit",
+  "generate": "prisma generate",
+  "migrate": "prisma migrate deploy"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
