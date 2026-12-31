@@ -1,5 +1,5 @@
 ﻿* {box-sizing:border-box}
-body {margin:0;background:#f5f8f7;color:#142f32;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+body {margin:0;background:#051b1330;color:#142f32;font:16px/1.5 "Segoe UI",Arial,sans-serif}
 .wrap {width:min(1100px,92%);margin:auto}
 header {background:white;border-bottom:1px solid #dfe8e6}
 .bar,.row,nav {display:flex;align-items:center;justify-content:space-between;gap:12px}
