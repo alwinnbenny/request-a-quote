@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Request {
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String
+  budget    Decimal  @db.Decimal(10, 2)
+  city      String
+  createdAt DateTime @default(now())
+
+  quotes    Quote[]
+}
+
+model Quote {
+  id        Int      @id @default(autoincrement())
+  amount    Decimal  @db.Decimal(10, 2)
+  requestId Int
+  createdAt DateTime @default(now())
+
+  request   Request  @relation(fields: [requestId], references: [id])
+}
