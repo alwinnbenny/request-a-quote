@@ -54,4 +54,23 @@ time,.place svg {flex-shrink:0}
   .toolbar select {max-width:100%;flex:auto}
   h2 {font-size:20px}
 }
-@media(max-width:390px){.country {font-size:0;gap:0}}
+
+.country {margin-left:auto}
+@media(max-width:440px){.country {font-size:0;gap:0}}
+.theme-toggle {display:grid;place-items:center;width:42px;min-height:42px;padding:0;background:transparent;color:#087868;border:1px solid #cbd8d5}
+.theme-toggle:hover {background:#e1f5ed}
+.sun,[data-theme=dark] .moon {display:none}
+[data-theme=dark] .sun {display:inline}
+
+:root[data-theme=dark] {
+  color-scheme:dark;
+  body {background:#0c191b;color:#edf7f5}
+  header,form,article,.empty {background:#15282a;border-color:#355052}
+  .country,.place,time,p {color:#b2c8c6}
+  input,select {background:#0e1e20;border-color:#506c6e}
+  input::placeholder {color:#9bb2b0}
+  .bottom,.theme-toggle {border-color:#355052}
+  .bottom span,[role=status],small,.theme-toggle {color:#83e6cd}
+  small,.theme-toggle:hover {background:#20463f}
+  [role=alert] {color:#ffaaa4}
+}

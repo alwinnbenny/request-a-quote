@@ -1,15 +1,27 @@
 ﻿import "./globals.css";
 
+import ThemeToggle from "../components/ThemeToggle";
+
 export const metadata = { title: "QuoteBoard | Request a Quote" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>
+  return <html lang="en" suppressHydrationWarning><head>
+    <script dangerouslySetInnerHTML={{ __html: `
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("quoteboard-theme"); } catch {}
+        document.documentElement.dataset.theme = theme === "dark" || theme === "light"
+          ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      })();
+    ` }}/>
+  </head><body>
     <header><div className="wrap bar">
       <strong><svg viewBox="0 0 40 40" width="36" aria-hidden="true">
         <rect width="40" height="40" rx="12" fill="#087868"/>
         <path fill="white" d="M9 11h10v10l-6 7h-4l4-8H9zm13 0h10v10l-6 7h-4l4-8h-4z"/>
       </svg>QuoteBoard</strong>
       <span className="country"><i/>United Arab Emirates</span>
+      <ThemeToggle/>
     </div></header>
     <main className="wrap">
       <div className="intro">
